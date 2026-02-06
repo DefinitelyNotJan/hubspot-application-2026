@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist | Lead Graphic Designer | HubSpot</title>
+    <script>
+    document.addEventListener('contextmenu',e=>e.preventDefault());
+    document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key.toUpperCase()))||(e.ctrlKey&&['U','S'].includes(e.key.toUpperCase()))||(e.metaKey&&e.altKey&&['I','J','C'].includes(e.key.toUpperCase()))||(e.metaKey&&['U','S'].includes(e.key.toUpperCase())))e.preventDefault()});
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #ff7a59;
+            --coral: #ff8f73;
+            --dark: #0b0c10;
+            --darker: #000000;
+            --white: #ffffff;
+            --grey: #6b7280;
+        }
+
+        html, body {
+            overscroll-behavior: none;
+        }
+
+        body {
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            background: var(--darker);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Smooth scroll container */
+        .smooth-scroll {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            will-change: transform;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--darker);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .preloader-text {
+            font-size: clamp(60px, 15vw, 200px);
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--orange);
+            opacity: 0;
+            transform: scale(0.8);
+            animation: preloaderIn 0.8s ease forwards;
+        }
+
+        @keyframes preloaderIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .preloader.exit {
+            animation: preloaderExit 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        .preloader.exit .preloader-text {
+            animation: textExit 0.6s ease forwards;
+        }
+
+        @keyframes textExit {
+            to { opacity: 0; transform: scale(1.5); filter: blur(20px); }
+        }
+
+        @keyframes preloaderExit {
+            0% { clip-path: circle(100% at 50% 50%); }
+            100% { clip-path: circle(0% at 50% 50%); }
+        }
+
+        /* Fixed Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 32px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-cta {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 24px;
+            border: 1px solid currentColor;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--white);
+            color: var(--darker);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: clamp(80px, 18vw, 280px);
+            font-weight: 700;
+            letter-spacing: -0.06em;
+            line-height: 0.85;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100px) rotateX(-90deg);
+            animation: charIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: calc(var(--i) * 0.05s + 1.5s);
+        }
+
+        @keyframes charIn {
+            to { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+
+        .hero-title .highlight {
+            color: var(--orange);
+        }
+
+        .hero-sub {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--grey);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 2.5s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Scramble text effect */
+        .scramble {
+            position: relative;
+        }
+
+        /* Horizontal Scroll Section */
+        .horizontal-section {
+            position: relative;
+        }
+
+        .horizontal-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .horizontal-track {
+            display: flex;
+            height: 100%;
+            will-change: transform;
+        }
+
+        .h-panel {
+            width: 100vw;
+            height: 100vh;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            position: relative;
+        }
+
+        .h-panel-content {
+            max-width: 600px;
+            transform: translateY(60px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .h-panel.active .h-panel-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .h-panel-num {
+            font-size: 200px;
+            font-weight: 700;
+            color: rgba(255,122,89,0.08);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            letter-spacing: -0.05em;
+        }
+
+        .h-panel h2 {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .h-panel h2 span {
+            color: var(--orange);
+        }
+
+        .h-panel p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--grey);
+        }
+
+        .h-progress {
+            position: fixed;
+            bottom: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .h-progress.visible {
+            opacity: 1;
+        }
+
+        .h-progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .h-progress-dot.active {
+            background: var(--orange);
+            transform: scale(1.5);
+        }
+
+        /* 3D Card Stack Section */
+        .card-stack-section {
+            min-height: 300vh;
+            position: relative;
+        }
+
+        .card-stack-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .card-stack {
+            position: relative;
+            width: 500px;
+            height: 350px;
+        }
+
+        .stack-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+
+        .stack-card .card-year {
+            position: absolute;
+            top: 32px;
+            left: 48px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--orange);
+            letter-spacing: 0.1em;
+        }
+
+        .stack-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stack-card p {
+            font-size: 15px;
+            color: var(--grey);
+            line-height: 1.6;
+        }
+
+        .stack-card:nth-child(1) { z-index: 4; }
+        .stack-card:nth-child(2) { z-index: 3; transform: translateY(20px) scale(0.95); opacity: 0.7; }
+        .stack-card:nth-child(3) { z-index: 2; transform: translateY(40px) scale(0.9); opacity: 0.4; }
+        .stack-card:nth-child(4) { z-index: 1; transform: translateY(60px) scale(0.85); opacity: 0.2; }
+
+        .card-stack-title {
+            position: absolute;
+            top: 15%;
+            left: 48px;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .card-stack-title span {
+            color: var(--orange);
+        }
+
+        /* Skills Grid Section */
+        .skills-section {
+            padding: 200px 48px;
+            position: relative;
+        }
+
+        .skills-header {
+            margin-bottom: 120px;
+        }
+
+        .skills-title {
+            font-size: clamp(48px, 8vw, 100px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .skills-title span {
+            color: var(--orange);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .skill-cell {
+            background: var(--darker);
+            padding: 64px 48px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .skill-cell::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--orange);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
+        }
+
+        .skill-cell:hover::before {
+            transform: scaleY(1);
+        }
+
+        .skill-cell:hover {
+            color: var(--darker);
+        }
+
+        .skill-cell h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-cell p {
+            font-size: 14px;
+            color: var(--grey);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+            transition: color 0.5s;
+        }
+
+        .skill-cell:hover p {
+            color: rgba(0,0,0,0.7);
+        }
+
+        .skill-num {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--orange);
+            z-index: 1;
+            transition: color 0.5s;
+        }
+
+        .skill-cell:hover .skill-num {
+            color: var(--darker);
+        }
+
+        /* Brands Ticker */
+        .brands-ticker {
+            padding: 120px 0;
+            overflow: hidden;
+            background: var(--dark);
+        }
+
+        .ticker-track {
+            display: flex;
+            animation: ticker 20s linear infinite;
+        }
+
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            font-size: clamp(48px, 8vw, 100px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: rgba(255,255,255,0.1);
+            white-space: nowrap;
+            padding: 0 48px;
+            transition: color 0.3s;
+        }
+
+        .ticker-item:hover {
+            color: var(--orange);
+        }
+
+        /* Why HubSpot - Full Bleed */
+        .why-section {
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+        }
+
+        .why-left {
+            width: 50%;
+            background: var(--orange);
+            padding: 120px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .why-left h2 {
+            font-size: clamp(48px, 6vw, 80px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--darker);
+            margin-bottom: 32px;
+        }
+
+        .why-left p {
+            font-size: 20px;
+            line-height: 1.7;
+            color: rgba(0,0,0,0.7);
+            max-width: 500px;
+        }
+
+        .why-right {
+            width: 50%;
+            background: var(--darker);
+            padding: 120px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 48px;
+        }
+
+        .why-value {
+            border-left: 3px solid rgba(255,255,255,0.1);
+            padding-left: 32px;
+            transition: all 0.4s;
+        }
+
+        .why-value:hover {
+            border-color: var(--orange);
+            padding-left: 48px;
+        }
+
+        .why-value h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .why-value p {
+            font-size: 15px;
+            color: var(--grey);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg-text {
+            position: absolute;
+            font-size: clamp(200px, 40vw, 600px);
+            font-weight: 700;
+            color: rgba(255,122,89,0.03);
+            letter-spacing: -0.05em;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-portrait {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 48px;
+            filter: grayscale(100%);
+            transition: all 0.5s;
+            border: 3px solid transparent;
+        }
+
+        .cta-portrait:hover {
+            filter: grayscale(0%);
+            border-color: var(--orange);
+            transform: scale(1.05);
+        }
+
+        .cta-name {
+            font-size: clamp(56px, 10vw, 140px);
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            margin-bottom: 16px;
+        }
+
+        .cta-role {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 48px;
+        }
+
+        .cta-links {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .cta-links a {
+            font-size: 16px;
+            color: var(--white);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .cta-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--orange);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .cta-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Magnetic Button */
+        .magnetic-btn {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--darker);
+            padding: 24px 64px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease-out;
+        }
+
+        .magnetic-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--white);
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .magnetic-btn:hover::before {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--grey);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer a {
+            color: var(--orange);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .skills-grid { grid-template-columns: 1fr 1fr; }
+            .why-section { flex-direction: column; }
+            .why-left, .why-right { width: 100%; padding: 80px 48px; }
+            .card-stack { width: 90vw; max-width: 450px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 24px; }
+            .nav-cta { display: none; }
+            .h-panel { padding: 24px; }
+            .skills-section { padding: 100px 24px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .skill-cell { padding: 48px 24px; }
+            .card-stack-title { left: 24px; top: 10%; }
+            .why-left, .why-right { padding: 60px 24px; }
+            .cta-links { flex-direction: column; gap: 16px; }
+            footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-text">BOLD</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">JL — 2026</div>
+        <a href="#contact" class="nav-cta">Get in Touch</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="hero-title">
+            <span class="char highlight" style="--i:0">G</span><span class="char highlight" style="--i:1">R</span><span class="char highlight" style="--i:2">O</span><span class="char highlight" style="--i:3">W</span><br>
+            <span class="char" style="--i:4">B</span><span class="char" style="--i:5">E</span><span class="char" style="--i:6">T</span><span class="char" style="--i:7">T</span><span class="char" style="--i:8">E</span><span class="char" style="--i:9">R</span>
+        </h1>
+        <p class="hero-sub">Lead Graphic Designer Application</p>
+    </section>
+
+    <!-- Horizontal Scroll - Stats -->
+    <section class="horizontal-section" id="horizontal">
+        <div class="horizontal-sticky">
+            <div class="horizontal-track" id="hTrack">
+                <div class="h-panel active">
+                    <div class="h-panel-num">01</div>
+                    <div class="h-panel-content">
+                        <h2><span>12+</span> Years of Craft</h2>
+                        <p>Setting creative direction for global brands. From concept to delivery, building visual systems that scale across markets and channels.</p>
+                    </div>
+                </div>
+                <div class="h-panel">
+                    <div class="h-panel-num">02</div>
+                    <div class="h-panel-content">
+                        <h2><span>40+</span> Countries Reached</h2>
+                        <p>Work deployed globally. Understanding how design translates across cultures, languages, and contexts while maintaining brand coherence.</p>
+                    </div>
+                </div>
+                <div class="h-panel">
+                    <div class="h-panel-num">03</div>
+                    <div class="h-panel-content">
+                        <h2><span>500+</span> Campaigns</h2>
+                        <p>High-velocity creative production. Balancing speed with craft, prioritizing impact, and knowing when to push and when to ship.</p>
+                    </div>
+                </div>
+                <div class="h-panel">
+                    <div class="h-panel-num">04</div>
+                    <div class="h-panel-content">
+                        <h2><span>3+</span> Years AI Tools</h2>
+                        <p>Early adopter of AI-powered creative tools. Integrating Midjourney, Stable Diffusion, and custom workflows into production. Training teams.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="h-progress" id="hProgress">
+            <div class="h-progress-dot active"></div>
+            <div class="h-progress-dot"></div>
+            <div class="h-progress-dot"></div>
+            <div class="h-progress-dot"></div>
+        </div>
+    </section>
+
+    <!-- 3D Card Stack - Experience -->
+    <section class="card-stack-section">
+        <h2 class="card-stack-title">Where I've <span>Led</span></h2>
+        <div class="card-stack-sticky">
+            <div class="card-stack" id="cardStack">
+                <div class="stack-card">
+                    <span class="card-year">2024 — Present</span>
+                    <h3>Senior Graphic Designer</h3>
+                    <p>GLS Group — Visual direction for 40+ markets, AI workflow integration, team leadership</p>
+                </div>
+                <div class="stack-card">
+                    <span class="card-year">2024</span>
+                    <h3>Senior Graphic Designer</h3>
+                    <p>For DHL via agency — Performance marketing across 12+ European markets</p>
+                </div>
+                <div class="stack-card">
+                    <span class="card-year">2022 — 2023</span>
+                    <h3>Graphic Designer</h3>
+                    <p>Rituals Cosmetics — Premium retail campaigns, Amsterdam HQ</p>
+                </div>
+                <div class="stack-card">
+                    <span class="card-year">2021 — 2022</span>
+                    <h3>Senior Graphic Designer</h3>
+                    <p>HelloFresh — High-velocity campaigns, BENELUX & France</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Ticker -->
+    <section class="brands-ticker">
+        <div class="ticker-track">
+            <span class="ticker-item">IKEA</span>
+            <span class="ticker-item">DHL</span>
+            <span class="ticker-item">GLS</span>
+            <span class="ticker-item">Rituals</span>
+            <span class="ticker-item">HelloFresh</span>
+            <span class="ticker-item">Filling Pieces</span>
+            <span class="ticker-item">IKEA</span>
+            <span class="ticker-item">DHL</span>
+            <span class="ticker-item">GLS</span>
+            <span class="ticker-item">Rituals</span>
+            <span class="ticker-item">HelloFresh</span>
+            <span class="ticker-item">Filling Pieces</span>
+        </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section class="skills-section">
+        <div class="skills-header">
+            <h2 class="skills-title">What I <span>Bring</span></h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-cell">
+                <span class="skill-num">01</span>
+                <h3>Creative Direction</h3>
+                <p>Setting visual direction for integrated campaigns. Translating ambiguity into clarity.</p>
+            </div>
+            <div class="skill-cell">
+                <span class="skill-num">02</span>
+                <h3>Visual Systems</h3>
+                <p>Building scalable design libraries and brand guidelines that empower teams.</p>
+            </div>
+            <div class="skill-cell">
+                <span class="skill-num">03</span>
+                <h3>AI Integration</h3>
+                <p>3+ years using AI tools in production. Training teams on responsible scaling.</p>
+            </div>
+            <div class="skill-cell">
+                <span class="skill-num">04</span>
+                <h3>Design Tools</h3>
+                <p>Deep fluency in Figma, Adobe Creative Suite, motion, and interactive design.</p>
+            </div>
+            <div class="skill-cell">
+                <span class="skill-num">05</span>
+                <h3>Typography</h3>
+                <p>Strong typographic skills. Extreme attention to detail. Craft-obsessed.</p>
+            </div>
+            <div class="skill-cell">
+                <span class="skill-num">06</span>
+                <h3>Mentorship</h3>
+                <p>Elevating team craft through thoughtful, actionable feedback and coaching.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why HubSpot -->
+    <section class="why-section">
+        <div class="why-left">
+            <h2>Why HubSpot</h2>
+            <p>Bold is your baseline. Mine too. I want to work where design isn't decoration—it's how millions of businesses experience your mission to help them grow better.</p>
+        </div>
+        <div class="why-right">
+            <div class="why-value">
+                <h3>Solve for the Customer</h3>
+                <p>Design that serves business outcomes, not just aesthetics.</p>
+            </div>
+            <div class="why-value">
+                <h3>Be Bold</h3>
+                <p>12 years of pushing creative boundaries for global brands.</p>
+            </div>
+            <div class="why-value">
+                <h3>Learn Fast</h3>
+                <p>Early AI adopter. Always exploring what's next.</p>
+            </div>
+            <div class="why-value">
+                <h3>Deliver with HEART</h3>
+                <p>Work that's human, inclusive, and built to perform.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="cta-bg-text">JAN</div>
+        <div class="cta-content">
+            <img class="cta-portrait" src="https://definitelynotjan.github.io/Portfolio/img/Jan-copy.jpg" alt="Jan Lönnqvist">
+            <h2 class="cta-name">Jan Lönnqvist</h2>
+            <p class="cta-role">Lead Graphic Designer</p>
+            <div class="cta-links">
+                <a href="mailto:jan.lonnqvist@windowslive.com">jan.lonnqvist@windowslive.com</a>
+                <a href="tel:+31619584748">+31 619 584 748</a>
+            </div>
+            <a href="mailto:jan.lonnqvist@windowslive.com" class="magnetic-btn" id="magneticBtn">
+                <span>Let's Talk</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <span>Application for Lead Graphic Designer at HubSpot</span>
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank">View Full Portfolio →</a>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('exit');
+                setTimeout(() => {
+                    document.getElementById('preloader').style.display = 'none';
+                }, 1000);
+            }, 1500);
+        });
+
+        // Horizontal Scroll Section
+        const hSection = document.getElementById('horizontal');
+        const hTrack = document.getElementById('hTrack');
+        const hPanels = document.querySelectorAll('.h-panel');
+        const hProgress = document.getElementById('hProgress');
+        const hDots = hProgress.querySelectorAll('.h-progress-dot');
+        const numPanels = hPanels.length;
+
+        // Set section height
+        hSection.style.height = `${numPanels * 100}vh`;
+
+        function updateHorizontalScroll() {
+            const rect = hSection.getBoundingClientRect();
+
+            // Only animate when section is in view
+            if (rect.bottom < 0 || rect.top > window.innerHeight) {
+                hProgress.classList.remove('visible');
+                return;
+            }
+
+            const scrollableHeight = hSection.offsetHeight - window.innerHeight;
+            const scrolled = Math.max(0, -rect.top);
+            const progress = Math.min(1, scrolled / scrollableHeight);
+
+            // Move track
+            const maxMove = (numPanels - 1) * window.innerWidth;
+            hTrack.style.transform = `translateX(${-progress * maxMove}px)`;
+
+            // Update active panel
+            const activeIndex = Math.min(Math.floor(progress * numPanels), numPanels - 1);
+            hPanels.forEach((panel, i) => {
+                panel.classList.toggle('active', i === activeIndex);
+            });
+
+            // Update dots
+            hDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === activeIndex);
+            });
+
+            // Show progress when in section
+            hProgress.classList.add('visible');
+        }
+
+        // Card Stack Animation
+        const cardSection = document.querySelector('.card-stack-section');
+        const cards = document.querySelectorAll('.stack-card');
+
+        function updateCardStack() {
+            const rect = cardSection.getBoundingClientRect();
+            const sectionTop = -rect.top;
+            const sectionHeight = cardSection.offsetHeight - window.innerHeight;
+            const progress = Math.max(0, Math.min(1, sectionTop / sectionHeight));
+
+            const cardProgress = progress * (cards.length - 1);
+
+            cards.forEach((card, i) => {
+                const cardOffset = cardProgress - i;
+
+                if (cardOffset < 0) {
+                    // Card hasn't been reached yet
+                    const offset = Math.abs(cardOffset);
+                    card.style.transform = `translateY(${i * 20}px) scale(${1 - i * 0.05})`;
+                    card.style.opacity = 1 - i * 0.3;
+                    card.style.zIndex = cards.length - i;
+                } else if (cardOffset < 1) {
+                    // Card is animating out
+                    card.style.transform = `translateY(${-cardOffset * 150}px) rotateX(${cardOffset * 30}deg) scale(${1 - cardOffset * 0.2})`;
+                    card.style.opacity = 1 - cardOffset;
+                    card.style.zIndex = cards.length - i;
+                } else {
+                    // Card has passed
+                    card.style.transform = `translateY(-150px) rotateX(30deg) scale(0.8)`;
+                    card.style.opacity = 0;
+                    card.style.zIndex = 0;
+                }
+            });
+        }
+
+        // Magnetic Button
+        const magneticBtn = document.getElementById('magneticBtn');
+        magneticBtn.addEventListener('mousemove', (e) => {
+            const rect = magneticBtn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            magneticBtn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+        });
+        magneticBtn.addEventListener('mouseleave', () => {
+            magneticBtn.style.transform = 'translate(0, 0)';
+        });
+
+        // Scroll Handler
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateHorizontalScroll();
+                    updateCardStack();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Initial call
+        updateHorizontalScroll();
+        updateCardStack();
+    </script>
+</body>
+</html>
